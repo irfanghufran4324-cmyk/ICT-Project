@@ -1,18 +1,20 @@
-
 <?php
-require_once "includes/db.php";
-require_once "includes/functions.php";
+require_once "../includes/db.php";
+require_once "../includes/functions.php";
 
 $error = "";
 
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
+if (isset($_SESSION["user_id"]) && ($_SESSION["role"] ?? "") === "admin") {
+    redirect("dashboard.php");
+}
 
-    $email = trim($_POST['email'] ?? '');
-    $password = $_POST['password'] ?? '';
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $email = trim($_POST["email"] ?? "");
+    $password = $_POST["password"] ?? "";
 
     $stmt = $conn->prepare(
         "SELECT user_id, name, email, password, role
-         FROM users WHERE email = ?"
+         FROM users WHERE email = ? LIMIT 1"
     );
 
     $stmt->bind_param("s", $email);
@@ -21,78 +23,52 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $result = $stmt->get_result();
     $user = $result->fetch_assoc();
 
-    if ($user) {
+    if ($user && $user["role"] === "admin" &&
+        password_verify($password, $user["password"])) {
 
-        $storedPassword = $user['password'];
+        session_regenerate_id(true);
 
-        // Support existing plain-text sample accounts
-        // and newly registered hashed passwords.
-        $validPassword = password_verify($password, $storedPassword);
+        $_SESSION["user_id"] = $user["user_id"];
+        $_SESSION["user_name"] = $user["name"];
+        $_SESSION["user_email"] = $user["email"];
+        $_SESSION["role"] = $user["role"];
 
-        if (!$validPassword && $password === $storedPassword) {
-            $validPassword = true;
-
-            $newHash = password_hash($password, PASSWORD_DEFAULT);
-
-            $update = $conn->prepare(
-                "UPDATE users SET password = ? WHERE user_id = ?"
-            );
-
-            $update->bind_param("si", $newHash, $user['user_id']);
-            $update->execute();
-        }
-
-        if ($validPassword) {
-
-            session_regenerate_id(true);
-
-            $_SESSION['user_id'] = $user['user_id'];
-            $_SESSION['user_name'] = $user['name'];
-            $_SESSION['user_email'] = $user['email'];
-            $_SESSION['role'] = $user['role'];
-
-            if ($user['role'] === 'admin') {
-                redirect("admin/dashboard.php");
-            } else {
-                redirect("index.php");
-            }
-
-        } else {
-            $error = "Incorrect email or password.";
-        }
-
+        redirect("dashboard.php");
     } else {
-        $error = "Incorrect email or password.";
+        $error = "Invalid administrator email or password.";
     }
+
+    $stmt->close();
 }
 ?>
 
-<?php include "includes/header.php"; ?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATHLÉRA Admin Login</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <main class="page-section">
+        <h1>Administrator Login</h1>
 
-<section class="account-section">
-    <h1>WELCOME BACK</h1>
+        <?php if ($error): ?>
+            <p><?= clean($error) ?></p>
+        <?php endif; ?>
 
-    <?php if (isset($_GET['registered'])): ?>
-        <p>Registration successful! Please log in.</p>
-    <?php endif; ?>
+        <form method="POST">
+            <label>Email</label>
+            <input type="email" name="email" required>
 
-    <?php if ($error): ?>
-        <p><?php echo clean($error); ?></p>
-    <?php endif; ?>
+            <label>Password</label>
+            <input type="password" name="password" required>
 
-    <form method="POST">
-        <input type="email" name="email"
-               placeholder="Email Address" required>
+            <button type="submit">Login</button>
+        </form>
 
-        <input type="password" name="password"
-               placeholder="Password" required>
-
-        <button type="submit">LOGIN</button>
-    </form>
-
-    <p>New to ATHLÉRA?
-        <a href="register.php">Create an account</a>
-    </p>
-</section>
-
-<?php include "includes/footer.php"; ?>
+        <p><a href="../index.php">Return to ATHLÉRA</a></p>
+    </main>
+</body>
+</html>
