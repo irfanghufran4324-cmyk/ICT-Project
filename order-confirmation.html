@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORDER CONFIRMED | ATHLÉRA</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .confirmation-page {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            background: #f7f2ed;
+        }
+
+        .confirmation-box {
+            width: 100%;
+            max-width: 650px;
+            padding: 65px 35px;
+            text-align: center;
+            background: #fff;
+            color: #461b2b;
+            border: 1px solid #e7d8dc;
+        }
+
+        .confirmation-check {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 25px;
+            border: 2px solid #87384d;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+
+        .confirmation-box .tag {
+            color: #87384d;
+            letter-spacing: 3px;
+            font-size: 11px;
+        }
+
+        .confirmation-box h1 {
+            margin: 20px 0;
+            color: #461b2b;
+            font-size: clamp(30px, 5vw, 48px);
+        }
+
+        .confirmation-box p {
+            color: #76515e;
+            line-height: 1.8;
+        }
+
+        .order-number {
+            margin: 25px 0;
+            font-weight: bold;
+            color: #461b2b !important;
+        }
+
+        .continue-shopping {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 16px 32px;
+            background: #461b2b;
+            color: white;
+            text-decoration: none;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .continue-shopping:hover {
+            background: #87384d;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">ATHLÉRA<span>.</span></a>
+        </nav>
+    </header>
+
+    <main class="confirmation-page">
+        <div class="confirmation-box">
+            <div class="confirmation-check">✓</div>
+
+            <p class="tag">ATHLÉRA / ORDER STATUS</p>
+
+            <h1>YOUR ORDER HAS BEEN PLACED.</h1>
+
+            <p>
+                Thank you for shopping with ATHLÉRA.
+                Your order has been successfully recorded.
+            </p>
+
+            <p class="order-number" id="order-number"></p>
+
+            <a href="index.html" class="continue-shopping">
+                CONTINUE SHOPPING →
+            </a>
+        </div>
+    </main>
+
+    <script>
+        const order = JSON.parse(localStorage.getItem("athleraLastOrder"));
+
+        if (order) {
+            document.getElementById("order-number").textContent =
+                "ORDER NUMBER: " + order.orderNumber;
+
+            const details = document.createElement("div");
+            details.className = "confirmed-order-details";
+
+            details.innerHTML = `
+        <h2>ORDER SUMMARY</h2>
+        ${order.items.map(item => `
+            <p>${item.name} × ${item.quantity}</p>
+        `).join("")}
+        <h3>Total: PKR ${Number(order.total).toLocaleString("en-PK")}</h3>
+        <p>Delivery city: ${order.customer.city}</p>
+    `;
+
+            document.querySelector(".confirmation-box")
+                .insertBefore(details, document.querySelector(".continue-shopping"));
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATHLÉRA | Formula 1</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-category="Formula 1">
+
+    <!-- NAVIGATION -->
+    <header>
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">ATHLÉRA<span>.</span></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="football.html">Football</a>
+                <a href="cricket.html">Cricket</a>
+                <a href="f1.html">Formula 1</a>
+
+                <div class="nav-dropdown">
+                    <button class="dropdown-toggle" type="button" aria-expanded="false">
+                        More <span>▾</span>
+                    </button>
+
+                    <div class="dropdown-menu">
+                        <a href="about.html">About Us</a>
+                        <a href="blog.html">Blog</a>
+                        <a href="contact.html">Contact</a>
+                        <a href="events.html">Events</a>
+                        <a href="faq.html">FAQ</a>
+                        <a href="account-dashboard.html">My Dashboard</a>
+                        <a href="features/wishlist.html">My Wishlist</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-right">
+                <a href="login.html">ACCOUNT</a>
+                <a href="cart.html" class="cart-link">
+                    <span class="cart-icon">🛒</span>
+                    Cart (<span id="cart-count">0</span>)
+                </a>
+            </div>
+
+        </nav>
+    </header>
+
+    <!-- F1 BANNER - IMAGE ONLY -->
+    <section class="category-hero f1-hero">
+    </section>
+
+    <!-- CATEGORY SEARCH -->
+    <section class="category-search">
+
+        <div class="search-heading">
+            <p>FIND YOUR RACING ESSENTIALS</p>
+            <h2>SEARCH THE COLLECTION.</h2>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="product-search-input" placeholder="Search jerseys, caps, jackets, racing gear...">
+
+            <button type="button" onclick="searchProducts()">
+                SEARCH
+            </button>
+        </div>
+
+        <p id="search-message">
+            Explore our complete sports collection.
+        </p>
+
+    </section>
+
+    <!-- F1 PRODUCTS -->
+    <section class="products-section" id="products">
+
+        <div class="section-heading">
+            <p>THE RACING COLLECTION</p>
+            <h2>LIVE THE SPEED.</h2>
+        </div>
+
+        <div class="product-container" id="featured-products"></div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <h2>ATHLÉRA.</h2>
+        <p>For the love of the game.</p>
+        <p>© 2026 ATHLÉRA. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="features/enhancements.js"></script>
+    <script src="features/catalogue-controls.js"></script>
+    <script src="navigation.js"></script>
+
+</body>
+
+</html>

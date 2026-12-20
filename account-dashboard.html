@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account | ATHLÉRA</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .dashboard {
+            max-width: 1050px;
+            margin: 60px auto;
+            padding: 25px;
+        }
+
+        .dashboard h1 {
+            color: #F4EEE9;
+            margin-bottom: 10px;
+        }
+
+        .dashboard-card {
+            background: #201A1D;
+            border: 1px solid #59303B;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 12px;
+        }
+
+        .dashboard-card h2 {
+            color: #B84B5A;
+            margin-bottom: 15px;
+        }
+
+        .dashboard-card p {
+            color: #F4EEE9;
+            line-height: 1.8;
+        }
+
+        .dashboard a,
+        .dashboard button {
+            display: inline-block;
+            background: #A83D4D;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+            margin: 8px 8px 8px 0;
+        }
+
+        .order-entry {
+            border-top: 1px solid #59303B;
+            padding: 15px 0;
+        }
+
+        .empty-orders {
+            color: #d0bfc2;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">ATHLÉRA<span>.</span></a>
+            <div class="nav-right">
+                <a href="index.html">HOME</a>
+                <a href="cart.html">CART</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="dashboard">
+        <p>ATHLÉRA / CUSTOMER AREA</p>
+        <h1>MY ACCOUNT.</h1>
+        <p id="welcome-message"></p>
+
+        <section class="dashboard-card">
+            <h2>MY PROFILE</h2>
+            <div id="profile-details"></div>
+        </section>
+
+        <section class="dashboard-card">
+            <h2>MY ORDER HISTORY</h2>
+            <div id="order-history"></div>
+        </section>
+
+        <section class="dashboard-card">
+            <h2>MY FAVOURITES</h2>
+            <p>View the products you have saved.</p>
+            <a href="features/wishlist.html">OPEN WISHLIST</a>
+        </section>
+
+        <button type="button" onclick="logout()">LOG OUT</button>
+    </main>
+
+    <script src="dashboard.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATHLÉRA | Cricket</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-category="Cricket">
+
+    <header class="site-header">
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">ATHLÉRA<span>.</span></a>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="football.html">Football</a>
+                <a href="cricket.html">Cricket</a>
+                <a href="f1.html">Formula 1</a>
+
+                <div class="nav-dropdown">
+                    <button class="dropdown-toggle" type="button" aria-expanded="false">
+                        More <span>▾</span>
+                    </button>
+
+                    <div class="dropdown-menu">
+                        <a href="about.html">About Us</a>
+                        <a href="blog.html">Blog</a>
+                        <a href="contact.html">Contact</a>
+                        <a href="events.html">Events</a>
+                        <a href="faq.html">FAQ</a>
+                        <a href="account-dashboard.html">My Dashboard</a>
+                        <a href="features/wishlist.html">My Wishlist</a>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-right">
+                <a href="login.html" class="account-link">ACCOUNT</a>
+
+                <a href="cart.html" class="cart-link">
+                    <span class="cart-icon">🛒</span>
+                    Cart (<span id="cart-count">0</span>)
+                </a>
+            </div>
+
+        </nav>
+    </header>
+
+    <section class="category-hero cricket-hero">
+    </section>
+
+    <section class="category-search product-search">
+
+        <div class="search-heading">
+            <p>FIND YOUR CRICKET ESSENTIALS</p>
+            <h2>SEARCH THE COLLECTION.</h2>
+        </div>
+
+        <div class="search-box category-search-box">
+            <input type="text" id="productSearch" placeholder="Search cricket products...">
+            <button type="button" onclick="searchProducts()">SEARCH</button>
+        </div>
+
+    </section>
+
+    <section class="products-section">
+        <h2>CRICKET COLLECTION</h2>
+        <div class="product-grid" id="productGrid">
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 ATHLÉRA. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="features/enhancements.js"></script>
+    <script src="features/catalogue-controls.js"></script>
+    <script src="navigation.js"></script>
+</body>
+
+</html>

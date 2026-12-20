@@ -1,0 +1,361 @@
+/* ATHLÉRA additional pages — keeps the existing site theme */
+.editorial-page {
+    background: #171416;
+    color: #F4EEE9;
+}
+
+.editorial-hero {
+    padding: 100px 9% 90px;
+    min-height: 390px;
+    background: linear-gradient(115deg, #201A1D 0%, #171416 70%);
+    border-bottom: 1px solid #49383E;
+}
+
+.editorial-hero .eyebrow,
+.eyebrow {
+    color: #D77A87;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+.editorial-hero h1 {
+    color: #F4EEE9;
+    font-size: clamp(42px, 7vw, 82px);
+    line-height: 1.02;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+}
+
+.editorial-hero h1 span {
+    color: #C65A69;
+}
+
+.editorial-hero>p:last-child {
+    max-width: 580px;
+    color: #C9BDBA;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 60px;
+    padding: 85px 9%;
+    border-bottom: 1px solid #49383E;
+}
+
+.story-grid h2,
+.contact-details h2 {
+    font-size: clamp(30px, 4vw, 48px);
+    line-height: 1.1;
+}
+
+.story-copy p,
+.contact-details>p:not(.eyebrow) {
+    color: #C9BDBA;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    padding: 70px 9%;
+}
+
+.value-card,
+.team-card,
+.journal-card {
+    background: #211B1E;
+    border: 1px solid #49383E;
+    padding: 30px;
+}
+
+.value-card span,
+.team-card span,
+.journal-meta {
+    color: #D77A87;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.value-card h3 {
+    font-size: 25px;
+    line-height: 1.2;
+    margin: 28px 0 18px;
+}
+
+.value-card p,
+.team-card p,
+.journal-card p {
+    color: #C9BDBA;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.team-section,
+.journal-section,
+.map-section {
+    padding: 75px 9%;
+}
+
+.page-section-heading {
+    margin-bottom: 35px;
+}
+
+.page-section-heading h2 {
+    font-size: clamp(30px, 4vw, 46px);
+    margin-bottom: 12px;
+}
+
+.page-section-heading>p:last-child {
+    color: #C9BDBA;
+    line-height: 1.7;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.team-card h3 {
+    font-size: 20px;
+    margin: 28px 0 8px;
+}
+
+.edit-note {
+    color: #A99B98;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 20px;
+}
+
+.journal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.journal-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.journal-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    font-size: 9px;
+}
+
+.journal-meta time {
+    color: #A99B98;
+}
+
+.journal-card h3 {
+    font-size: 20px;
+    line-height: 1.35;
+    margin: 28px 0 14px;
+}
+
+.read-toggle {
+    margin-top: 22px;
+    padding: 11px 16px;
+    background: transparent;
+    border: 1px solid #B84B5A;
+    color: #F4EEE9;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.read-toggle:hover,
+.contact-submit:hover {
+    background: #B84B5A;
+}
+
+.story-more {
+    margin-top: 16px;
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 65px;
+    padding: 80px 9%;
+}
+
+.contact-details h2 {
+    margin-bottom: 22px;
+}
+
+.contact-detail {
+    padding: 18px 0;
+    border-bottom: 1px solid #49383E;
+}
+
+.contact-detail span {
+    color: #D77A87;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.contact-detail p {
+    color: #F4EEE9;
+    margin-top: 8px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #211B1E;
+    border: 1px solid #49383E;
+    padding: 32px;
+    border-radius: 10px;
+}
+
+.contact-form label {
+    color: #E8DDDA;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px 15px;
+    color: #F4EEE9;
+    background: #171416;
+    border: 1px solid #59464D;
+    border-radius: 6px;
+    outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #C65A69;
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-submit {
+    margin-top: 8px;
+    padding: 15px;
+    background: #A83D4D;
+    border: 0;
+    border-radius: 5px;
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.form-feedback {
+    min-height: 18px;
+    font-size: 12px;
+}
+
+.form-feedback.error {
+    color: #F08A96;
+}
+
+.form-feedback.success {
+    color: #9BD0A7;
+}
+
+.map-section iframe {
+    width: 100%;
+    height: 330px;
+    border: 1px solid #49383E;
+    border-radius: 8px;
+    filter: grayscale(0.25);
+}
+
+@media(max-width:900px) {
+
+    .story-grid,
+    .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .journal-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:550px) {
+    .editorial-hero {
+        padding: 70px 7%;
+    }
+
+    .team-section,
+    .journal-section,
+    .map-section {
+        padding: 55px 6%;
+    }
+
+    .story-grid,
+    .contact-layout,
+    .values-grid {
+        padding: 55px 6%;
+    }
+
+    .team-grid,
+    .journal-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-form {
+        padding: 22px;
+    }
+}
+
+/* EVENTS PAGE - EXPLORE BUTTONS */
+
+.event-card a {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 22px;
+    background: #A83D4D;
+    color: #F4EEE9;
+    border: 1px solid #A83D4D;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.event-card a:hover {
+    background: #B84B5A;
+    border-color: #B84B5A;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+.event-card a:focus-visible {
+    outline: 2px solid #F4EEE9;
+    outline-offset: 3px;
+}
